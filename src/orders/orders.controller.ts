@@ -6,10 +6,12 @@ import {
   Param,
   Inject,
   ParseUUIDPipe,
+  Query,
 } from '@nestjs/common';
 import { CreateOrderDto } from './dto/create-order.dto';
 import { ORDER_SERVICE } from '../config/services';
 import { ClientProxy } from '@nestjs/microservices';
+import { PaginationDto } from '../common/dto/pagination.dto';
 
 @Controller('orders')
 export class OrdersController {
@@ -23,8 +25,8 @@ export class OrdersController {
   }
 
   @Get()
-  findAll() {
-    return this.orderClient.send('findAllOrders', {});
+  findAll(@Query() paginationDto: PaginationDto) {
+    return this.orderClient.send('findAllOrders', paginationDto);
   }
 
   @Get(':id')
