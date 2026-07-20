@@ -9,7 +9,7 @@ import {
   Inject,
   Query,
 } from '@nestjs/common';
-import { PRODUCT_SERVICE } from '../config/services';
+import { NAST_SERVICE, PRODUCT_SERVICE } from '../config/services';
 import { ClientProxy, RpcException } from '@nestjs/microservices';
 import { PaginationDto } from '../common/dto/pagination.dto';
 import { catchError, firstValueFrom } from 'rxjs';
@@ -18,31 +18,23 @@ import { UpdateProductDto } from './dto/update-product.dto';
 
 @Controller('products')
 export class ProductsController {
-  constructor(
-    @Inject(PRODUCT_SERVICE) private readonly productsClient: ClientProxy,
-  ) {}
+  constructor(@Inject(NAST_SERVICE) private readonly client: ClientProxy) {}
 
   @Post()
   create(@Body() createProductDto: CreateProductDto) {
-    return this.productsClient.send(
-      { cmd: 'create_product' },
-      createProductDto,
-    );
+    return this.client.send({ cmd: 'create_product' }, createProductDto);
   }
 
   @Get()
   findAll(@Query() paginationDto: PaginationDto) {
-    return this.productsClient.send(
-      { cmd: 'find_all_products' },
-      paginationDto,
-    );
+    return this.client.send({ cmd: 'find_all_products' }, paginationDto);
   }
 
   @Get(':id')
   async findOne(@Param('id') id: string): Promise<any> {
     try {
       const product: any = await firstValueFrom(
-        this.productsClient.send({ cmd: 'find_one_product' }, { id }),
+        this.client.send({ cmd: 'find_one_product' }, { id }),
       );
 
       return product;
@@ -53,7 +45,7 @@ export class ProductsController {
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
-    return this.productsClient
+    return this.client
       .send(
         { cmd: 'update_product' },
         {
@@ -70,7 +62,7 @@ export class ProductsController {
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.productsClient
+    return this.client
       .send(
         { cmd: 'remove_product' },
         {
