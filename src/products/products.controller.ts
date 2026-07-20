@@ -9,7 +9,7 @@ import {
   Inject,
   Query,
 } from '@nestjs/common';
-import { NAST_SERVICE, PRODUCT_SERVICE } from '../config/services';
+import { NAST_SERVICE } from '../config/services';
 import { ClientProxy, RpcException } from '@nestjs/microservices';
 import { PaginationDto } from '../common/dto/pagination.dto';
 import { catchError, firstValueFrom } from 'rxjs';
